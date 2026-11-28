@@ -25,10 +25,10 @@
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
-        "oxfmt": "^0.79.0",
-        "oxlint": "^1.94.0",
+        "oxfmt": "^0.80.0",
+        "oxlint": "^1.95.0",
         "tailwindcss": "^4.3.5",
         "typescript": "^6.0.0",
-        "wrangler": "4.166.0"
+        "wrangler": "4.168.0"
     }
 }
