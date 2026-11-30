@@ -17,8 +17,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@jaamd/jaad':
-        specifier: ^1.1.0
-        version: 1.1.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@tailwindcss/vite@4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)
+        specifier: ^1.2.0
+        version: 1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@tailwindcss/vite@4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)
       astro:
         specifier: 7.4.13
         version: 7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
@@ -696,8 +696,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jaamd/astro@1.1.0':
-    resolution: {integrity: sha512-kLQUZmUa+xJWwEvyY8MmrxEjSsZA1jw/97zVmqyJcQ4CHnjT/eR8Zwvn2A7QUvqx+9lN8hq6QGvFbi3eukfEww==}
+  '@jaamd/astro@1.2.0':
+    resolution: {integrity: sha512-bsc3xNG3k4iqJYurhIRLggPZcYICz1USrN+eMWF403p/SBUQ+SQAlqPKPtW3/lMQ/daJ0KGjoJrwBPrzCBwXiA==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
       '@astrojs/markdown-remark': ^7.3.0
@@ -706,8 +706,8 @@ packages:
       '@astrojs/markdown-remark':
         optional: true
 
-  '@jaamd/core@1.1.0':
-    resolution: {integrity: sha512-evB4dz/1llA+iMtTBjnLtgb1vOrjIZ+d5Lw7AvjXv+QaO0T2ctmayXSNV8xcH+tEWNziIqbSddj/ROCIH2JP+w==}
+  '@jaamd/core@1.2.0':
+    resolution: {integrity: sha512-TLQ+28u4lOAJ+tZu6VOWXKT1y6v7m+0AFfWfKl88rTeEYR8dOkdgUemzFTctcG0jiTNeg0W/sZ7SP6wJ4C4OeQ==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
       satteri: '>=0.10.0 <1'
@@ -715,8 +715,21 @@ packages:
       satteri:
         optional: true
 
-  '@jaamd/jaad@1.1.0':
-    resolution: {integrity: sha512-JpooSwN+1/IEKA11lDbam42OZfPOkwvBjPFShVWZZe+IgI7Wt0IAsPYVYrhLaod4fcw+ejyEXKzbllpo+5efMg==}
+  '@jaamd/jaad@1.2.0':
+    resolution: {integrity: sha512-MB2wCVvnDcyws99EUQxz84TzMXquRXjYmo4qXZjMl5St/h+rVWXV/dSoqA7xGlNkT04GCaoC5PB1PuxU9wakyQ==}
+    engines: {node: '>=22.23.4'}
+    peerDependencies:
+      '@tailwindcss/vite': ^4.3.0
+      astro: ^7.3.0
+      tailwindcss: ^4.3.0
+    peerDependenciesMeta:
+      '@tailwindcss/vite':
+        optional: true
+      tailwindcss:
+        optional: true
+
+  '@jaamd/site@1.2.0':
+    resolution: {integrity: sha512-AU2YUEeSAUzYyf+BpNt/3vCE3Krv2aMaK19mROh0/IRIbdlssa7NBKhjU0O/YrOjiiwWqPyHPqq1m0wrBjVh9A==}
     engines: {node: '>=22.23.4'}
     peerDependencies:
       '@tailwindcss/vite': ^4.3.0
@@ -3635,9 +3648,9 @@ snapshots:
   '@img/sharp-win32-x64@0.35.5':
     optional: true
 
-  '@jaamd/astro@1.1.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)':
+  '@jaamd/astro@1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)':
     dependencies:
-      '@jaamd/core': 1.1.0(satteri@0.11.7)(supports-color@10.2.2)
+      '@jaamd/core': 1.2.0(satteri@0.11.7)(supports-color@10.2.2)
       astro: 7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     optionalDependencies:
       '@astrojs/markdown-remark': 7.3.2(supports-color@10.2.2)
@@ -3645,7 +3658,7 @@ snapshots:
       - satteri
       - supports-color
 
-  '@jaamd/core@1.1.0(satteri@0.11.7)(supports-color@10.2.2)':
+  '@jaamd/core@1.2.0(satteri@0.11.7)(supports-color@10.2.2)':
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -3657,12 +3670,32 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@jaamd/jaad@1.1.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@tailwindcss/vite@4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)':
+  '@jaamd/jaad@1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@tailwindcss/vite@4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)':
     dependencies:
-      '@astrojs/sitemap': 3.7.4
-      '@jaamd/astro': 1.1.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
+      '@jaamd/astro': 1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
+      '@jaamd/site': 1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@tailwindcss/vite@4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)
       astro: 7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       github-slugger: 2.0.0
+    optionalDependencies:
+      '@tailwindcss/vite': 4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      tailwindcss: 4.3.5
+    transitivePeerDependencies:
+      - '@astrojs/markdown-remark'
+      - satteri
+      - supports-color
+
+  '@jaamd/site@1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@tailwindcss/vite@4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)(tailwindcss@4.3.5)':
+    dependencies:
+      '@astrojs/sitemap': 3.7.4
+      '@jaamd/astro': 1.2.0(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(astro@7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(satteri@0.11.7)(supports-color@10.2.2)
+      '@types/mdast': 4.0.4
+      astro: 7.4.13(@astrojs/markdown-remark@7.3.2(supports-color@10.2.2))(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      remark-directive: 4.0.0(supports-color@10.2.2)
+      remark-gfm: 4.0.1(supports-color@10.2.2)
+      remark-parse: 11.0.0(supports-color@10.2.2)
+      remark-stringify: 11.0.0
+      unified: 11.0.5
+      unist-util-visit: 5.1.0
       yaml: 2.9.1
     optionalDependencies:
       '@tailwindcss/vite': 4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -4608,8 +4641,7 @@ snapshots:
 
   escalade@3.2.0: {}
 
-  escape-string-regexp@5.0.0:
-    optional: true
+  escape-string-regexp@5.0.0: {}
 
   estree-util-attach-comments@3.0.0:
     dependencies:
@@ -5003,8 +5035,7 @@ snapshots:
   markdown-extensions@2.0.0:
     optional: true
 
-  markdown-table@3.0.4:
-    optional: true
+  markdown-table@3.0.4: {}
 
   math-intrinsics@1.1.0: {}
 
@@ -5036,7 +5067,6 @@ snapshots:
       escape-string-regexp: 5.0.0
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.0.2
-    optional: true
 
   mdast-util-from-markdown@2.1.0(supports-color@10.2.2):
     dependencies:
@@ -5062,7 +5092,6 @@ snapshots:
       devlop: 1.1.0
       mdast-util-find-and-replace: 3.0.3
       micromark-util-character: 2.1.1
-    optional: true
 
   mdast-util-gfm-footnote@2.1.0(supports-color@10.2.2):
     dependencies:
@@ -5073,7 +5102,6 @@ snapshots:
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-strikethrough@2.0.1(supports-color@10.2.2):
     dependencies:
@@ -5082,7 +5110,6 @@ snapshots:
       mdast-util-to-markdown: 2.2.0
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-table@2.0.0(supports-color@10.2.2):
     dependencies:
@@ -5093,7 +5120,6 @@ snapshots:
       mdast-util-to-markdown: 2.2.0
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm-task-list-item@2.0.0(supports-color@10.2.2):
     dependencies:
@@ -5103,7 +5129,6 @@ snapshots:
       mdast-util-to-markdown: 2.2.0
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-gfm@3.1.0(supports-color@10.2.2):
     dependencies:
@@ -5116,7 +5141,6 @@ snapshots:
       mdast-util-to-markdown: 2.2.0
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   mdast-util-mdx-expression@2.0.1(supports-color@10.2.2):
     dependencies:
@@ -5246,7 +5270,6 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-footnote@2.1.0:
     dependencies:
@@ -5258,7 +5281,6 @@ snapshots:
       micromark-util-sanitize-uri: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-strikethrough@2.1.0:
     dependencies:
@@ -5268,7 +5290,6 @@ snapshots:
       micromark-util-resolve-all: 2.0.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-table@2.1.2:
     dependencies:
@@ -5277,12 +5298,10 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-tagfilter@2.0.0:
     dependencies:
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm-task-list-item@2.1.0:
     dependencies:
@@ -5291,7 +5310,6 @@ snapshots:
       micromark-util-character: 2.1.1
       micromark-util-symbol: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-gfm@3.0.0:
     dependencies:
@@ -5303,7 +5321,6 @@ snapshots:
       micromark-extension-gfm-task-list-item: 2.1.0
       micromark-util-combine-extensions: 2.0.1
       micromark-util-types: 2.0.3
-    optional: true
 
   micromark-extension-mdx-expression@3.0.1:
     dependencies:
@@ -5778,7 +5795,6 @@ snapshots:
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   remark-mdx@3.1.1(supports-color@10.2.2):
     dependencies:
@@ -5796,7 +5812,6 @@ snapshots:
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   remark-rehype@11.1.2:
     dependencies:
@@ -5820,7 +5835,6 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-to-markdown: 2.2.0
       unified: 11.0.5
-    optional: true
 
   request-light@0.5.8: {}
 
