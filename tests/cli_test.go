@@ -130,6 +130,24 @@ func TestListJSON(t *testing.T) {
 	}
 }
 
+func TestListJSONDescription(t *testing.T) {
+	isolateDataDir(t)
+	addTemplate(t, "web", map[string]string{".lancher.yaml": "description: Static web starter\n"})
+	addTemplate(t, "bare", map[string]string{"a": "a"})
+
+	out, err := runCLI(t, "list", "--json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []struct{ Name, Description string }
+	if err := json.Unmarshal([]byte(out), &got); err != nil {
+		t.Fatalf("invalid JSON %q: %v", out, err)
+	}
+	if len(got) != 2 || got[0].Description != "" || got[1].Description != "Static web starter" {
+		t.Errorf("list --json = %+v, want the description of web only", got)
+	}
+}
+
 func TestNewYesRequiresArguments(t *testing.T) {
 	isolateDataDir(t)
 	addTemplate(t, "web", map[string]string{"a": "a"})

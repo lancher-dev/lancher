@@ -90,7 +90,7 @@ Available Templates:
     Description: Go HTTP API
 ```
 
-`--json` prints the templates as JSON, for scripts:
+`--json` prints the templates as JSON, for scripts and coding agents: name, path, description, source and dates.
 
 ```bash
 lancher list --json

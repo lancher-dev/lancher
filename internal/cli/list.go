@@ -16,8 +16,9 @@ import (
 )
 
 type templateInfo struct {
-	Name string `json:"name"`
-	Path string `json:"path"`
+	Name        string `json:"name"`
+	Path        string `json:"path"`
+	Description string `json:"description,omitempty"`
 	storage.Entry
 }
 
@@ -53,7 +54,13 @@ func printJSON(out io.Writer, m *storage.Manifest) error {
 		if err != nil {
 			return err
 		}
-		infos = append(infos, templateInfo{Name: name, Path: path, Entry: m.Templates[name]})
+		info := templateInfo{Name: name, Path: path, Entry: m.Templates[name]}
+		// A config that cannot be read leaves out the description; list
+		// without --json shows the error.
+		if cfg, _ := config.LoadConfig(path); cfg != nil {
+			info.Description = cfg.Description
+		}
+		infos = append(infos, info)
 	}
 	enc := json.NewEncoder(out)
 	enc.SetIndent("", "  ")
