@@ -113,18 +113,22 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 
 ### `lancher new [template] [destination]`
 
-`cli/new.go:runNew` works in two phases: `ask` collects every answer without touching the disk, then `plan.apply` does the work.
+`cli/new.go:runNew` works in two phases: `plan.askNew` collects every answer without touching the disk, then `plan.create` does the work.
 
-1. `ask`:
+1. `plan.askNew`:
    1. `resolveTemplate` takes the template from the arguments, or with `ui.Select`, and checks that it exists;
-   2. `resolveDest` takes the destination, or asks for it (default: the template name), makes it absolute and checks it with `checkDest`: missing, empty, or not empty with `--force`;
-   3. `config.LoadConfigWithDetails` reads the template's `.lancher.yaml`, and its metadata is printed;
+   2. `resolveNewDest` takes the destination, or asks for it (default: the template name), makes it absolute and checks it with `checkDest`: missing, empty, or not empty with `--force`;
+   3. `loadTemplate` reads the template's `.lancher.yaml` with `config.LoadConfigWithDetails` and prints its metadata;
    4. `askHooks` lists the hooks and asks whether to run them. It skips them when `project.InHook` reports that lancher was started by a hook;
-   5. `confirm` resolves git init and, when `project.MetaFiles` finds lancher files in the template, whether to copy them. A flag answers without asking; with `--yes` the answer is no.
-2. `plan.apply`:
+   5. `confirm` resolves git init and `askKeepMeta`, when `project.MetaFiles` finds lancher files in the template, whether to copy them. A flag answers without asking; with `--yes` the answer is no.
+2. `plan.create`:
    1. `project.Copy` copies the template with `fileutil.CopyTree`, leaving out `.git`, the paths matched by `.lancherignore` and, unless kept, the lancher files. Existing files at the destination are overwritten;
    2. `project.InitGit` runs `git init`, unless the destination already has `.git`;
-   3. `project.RunHooks` runs each hook with `sh -c` in the destination, with `LANCHER_HOOK=1`, and stops at the first failure.
+   3. `plan.finish` runs each hook with `project.RunHooks`: `sh -c` in the destination, with `LANCHER_HOOK=1`, stopping at the first failure.
+
+### `lancher apply [template] [directory]`
+
+`cli/apply.go:runApply` uses the same `plan` as `new`. `plan.askApply` resolves the template, the directory (`resolveApplyDest`: the current one by default, which must exist and be outside the template), the hooks and the lancher files, then `askOverwrite` lists the files that `project.Conflicts` finds in the directory and asks to overwrite them; with `--yes` it stops unless `--force` is given. `plan.applyTemplate` copies the files with `project.Copy` and calls `plan.finish`. No git init.
 
 ### Other Commands
 

@@ -34,6 +34,31 @@ lancher new api ./my-api
 lancher new api ./my-api --yes --git --hooks
 ```
 
+## `apply`
+
+Add the files of a template to an existing directory, the current one by default: an agent kit, a CI workflow, a license.
+
+```bash
+lancher apply [template] [directory] [flags]
+```
+
+Before writing, lancher lists the files that would be overwritten and asks to go on; with `--yes` it stops instead, unless `--force` is given. Then the files are copied and the hooks run in the directory. No git repository is initialized. See [Add Files to a Project](/docs/usage/creating-projects#add-files-to-a-project).
+
+**Flags:**
+
+- `-y, --yes` - Do not ask anything, use the defaults
+- `--force` - Overwrite existing files without asking
+- `--hooks`, `--no-hooks` - Run the template hooks, or not
+- `--keep-config`, `--no-keep-config` - Copy lancher config and ignore files to the directory, or not
+
+**Examples:**
+
+```bash
+lancher apply agent-kit
+lancher apply ci ./my-api --yes
+lancher apply license . --yes --force
+```
+
 ## `add`
 
 Add a template from a directory, ZIP file or git repository.

@@ -70,6 +70,25 @@ lancher copies every file of the template except:
 3. It runs `git init`, if requested. If the destination already has a `.git` directory, it is left as it is.
 4. It runs the hooks, if requested, one after another in the project directory. If a hook fails, lancher stops and exits with an error; the project files stay in place.
 
+## Add Files to a Project
+
+Some templates are not projects but files to add to one: an agent kit (`CLAUDE.md`, `.claude/skills/`), a CI workflow, a license. `lancher apply` writes a template into an existing directory, the current one by default:
+
+```bash
+lancher apply agent-kit            # into the current directory
+lancher apply ci ./my-api --yes
+```
+
+It copies the same files as `new` and asks the same questions about hooks and lancher files, but it never initializes git. Before writing, it lists the files that would be overwritten and asks to go on:
+
+```
+Files to overwrite:
+  CLAUDE.md
+Overwrite them? (y/N):
+```
+
+With `--yes`, overwriting is an error unless `--force` is given.
+
 ## Flags
 
 - `-y, --yes` - Do not ask anything, use the defaults
