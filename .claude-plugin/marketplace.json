@@ -1,0 +1,16 @@
+{
+    "name": "lancher",
+    "description": "The lancher skill for coding agents.",
+    "owner": {
+        "name": "lancher-dev",
+        "url": "https://github.com/lancher-dev"
+    },
+    "plugins": [
+        {
+            "name": "lancher",
+            "source": "./plugin",
+            "description": "Create projects from your own lancher templates, add template files to a project, and save a project as a template.",
+            "category": "productivity"
+        }
+    ]
+}

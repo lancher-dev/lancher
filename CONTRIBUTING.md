@@ -64,6 +64,17 @@ make install      # Install to ~/.local/bin
 make uninstall    # Remove
 ```
 
+### Agent skill
+
+The skill for coding agents is `plugin/skills/lancher/SKILL.md`, in the [Agent Skills](https://agentskills.io) format. `plugin/` is a Claude Code plugin, listed by the marketplace in `.claude-plugin/marketplace.json`. Check both with:
+
+```bash
+claude plugin validate ./plugin
+claude plugin validate .
+```
+
+Keep the skill in step with the commands and flags it names.
+
 ### Website and docs
 
 The website and documentation live in `site/`. See [site/README.md](site/README.md).

@@ -1,0 +1,11 @@
+{
+    "name": "lancher",
+    "description": "Create projects from your own lancher templates, add template files to a project, and save a project as a template.",
+    "homepage": "https://lancher.dev",
+    "repository": "https://github.com/lancher-dev/lancher",
+    "license": "MIT",
+    "author": {
+        "name": "lancher-dev",
+        "url": "https://github.com/lancher-dev"
+    }
+}
