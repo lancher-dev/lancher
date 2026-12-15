@@ -25,6 +25,7 @@ type Config struct {
 	Description string   `yaml:"description"`
 	Author      string   `yaml:"author"`
 	Version     string   `yaml:"version"`
+	Tags        []string `yaml:"tags"`
 	Hooks       []string `yaml:"hooks"`
 	NextSteps   string   `yaml:"next_steps"`
 }
@@ -83,7 +84,7 @@ func LoadConfigWithDetails(templatePath string) *LoadResult {
 	return result
 }
 
-var knownKeys = []string{"name", "description", "author", "version", "hooks", "next_steps"}
+var knownKeys = []string{"name", "description", "author", "version", "tags", "hooks", "next_steps"}
 
 func unknownKeys(data []byte) []string {
 	var raw map[string]any
@@ -121,6 +122,7 @@ func (c *Config) Metadata() []Field {
 		{"Description", c.Description},
 		{"Author", c.Author},
 		{"Version", c.Version},
+		{"Tags", strings.Join(c.Tags, ", ")},
 	} {
 		if f.Value != "" {
 			fields = append(fields, f)

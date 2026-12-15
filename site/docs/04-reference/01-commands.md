@@ -102,7 +102,7 @@ lancher ls [flags]
 
 **Flags:**
 
-- `--json` - Print templates as JSON: name, path, description and the [manifest](/docs/reference/storage#manifest) entry
+- `--json` - Print templates as JSON: name, path, description, tags and the [manifest](/docs/reference/storage#manifest) entry
 
 ## `info`
 

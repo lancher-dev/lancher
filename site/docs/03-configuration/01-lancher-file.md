@@ -1,6 +1,6 @@
 # .lancher.yaml
 
-The `.lancher.yaml` file is an optional YAML configuration that defines template behavior with metadata (name, description, author, version), post-creation shell commands (hooks) and the next steps to show once a project is created.
+The `.lancher.yaml` file is an optional YAML configuration that defines template behavior with metadata (name, description, author, version, tags), post-creation shell commands (hooks) and the next steps to show once a project is created.
 
 ## File Format
 
@@ -11,6 +11,7 @@ name: Template Name
 description: Brief description
 author: Author Name
 version: 1.0.0
+tags: [tag1, tag2]
 hooks:
     - command1
     - command2
@@ -68,6 +69,17 @@ Template version. Use semantic versioning.
 version: 2.1.0
 ```
 
+### tags
+
+**Type:** `array of strings`
+**Optional**
+
+Short words that say what the template is for. `list` and `info` show them, and `list --json` includes them, so that people and coding agents can pick a template.
+
+```yaml
+tags: [go, api, docker]
+```
+
 ### hooks
 
 **Type:** `array of strings`
@@ -109,6 +121,7 @@ name: Node.js API
 description: Express.js REST API with TypeScript
 author: API Team
 version: 1.0.0
+tags: [node, typescript, api]
 
 hooks:
     - npm install
