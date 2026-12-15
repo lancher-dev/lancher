@@ -8,6 +8,14 @@ Every command has a `--help` with its usage, flags and examples. Coming from v0.
 - `-v, --version` - Show the version
 - `-h, --help` - Show help for any command
 
+## Exit Codes
+
+| Code  | Meaning                  |
+| ----- | ------------------------ |
+| `0`   | Success                  |
+| `1`   | Error, printed on stderr |
+| `130` | A question was cancelled |
+
 ## `new`
 
 Create a project from a template.
