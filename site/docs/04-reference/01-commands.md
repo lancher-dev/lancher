@@ -1,6 +1,6 @@
 # Commands
 
-Every command has a `--help` with its usage, flags and examples. Coming from v0.3? See the [conversion table](/docs/getting-started/upgrade#upgrading-from-v03).
+Every command has a `--help` with its usage, flags and examples.
 
 ## Global Flags
 
