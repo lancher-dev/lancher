@@ -12,6 +12,7 @@ import (
 
 func newAddCmd(global *globalOptions) *cobra.Command {
 	var force bool
+	var ref string
 
 	cmd := &cobra.Command{
 		Use:   "add [source] [name]",
@@ -20,20 +21,25 @@ func newAddCmd(global *globalOptions) *cobra.Command {
 
 Sources: a local path, a .zip file, a git URL (HTTPS or SSH), gh:owner/repo
 or gl:owner/repo. The name defaults to the repository, directory or ZIP name.
-Without arguments, lancher asks for the source and the name.`,
+Without arguments, lancher asks for the source and the name.
+
+With --ref, a git template is fetched from a branch or tag instead of the
+default branch; sync fetches the same ref.`,
 		Example: `  lancher add ~/projects/api-base
   lancher add gh:owner/repo my-template
+  lancher add gh:owner/repo --ref v2
   lancher add ./starter.zip --force`,
 		Args: cobra.MaximumNArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runAdd(args, force, global.verbose)
+			return runAdd(args, force, ref, global.verbose)
 		},
 	}
 	cmd.Flags().BoolVar(&force, "force", false, "replace an existing template with the same name")
+	cmd.Flags().StringVar(&ref, "ref", "", "fetch a git template from this branch or tag")
 	return cmd
 }
 
-func runAdd(args []string, force, verbose bool) error {
+func runAdd(args []string, force bool, ref string, verbose bool) error {
 	var src source.Source
 	var name string
 	var err error
@@ -54,6 +60,13 @@ func runAdd(args []string, force, verbose bool) error {
 		if len(args) == 2 {
 			name = args[1]
 		}
+	}
+
+	if ref != "" {
+		if src.Kind != source.Git {
+			return fmt.Errorf("--ref needs a git source, not a %s one", src.Kind)
+		}
+		src.Ref = ref
 	}
 
 	exists, err := storage.TemplateExists(name)
@@ -85,6 +98,9 @@ func runAdd(args []string, force, verbose bool) error {
 	fmt.Printf("%s✓ Template '%s' %s%s\n", ui.ColorGreen, name, done, ui.ColorReset)
 	path, _ := storage.GetTemplatePath(name)
 	fmt.Printf("  %sSource:%s %s\n", ui.ColorYellow, ui.ColorReset, src.Display())
+	if src.Ref != "" {
+		fmt.Printf("  %sTracks:%s %s\n", ui.ColorYellow, ui.ColorReset, src.Ref)
+	}
 	fmt.Printf("  %sStored:%s %s\n", ui.ColorYellow, ui.ColorReset, path)
 	return nil
 }

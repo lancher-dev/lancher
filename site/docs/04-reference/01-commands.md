@@ -47,12 +47,14 @@ Sources: a local path, a `.zip` file, a git URL (HTTPS or SSH), `gh:owner/repo` 
 **Flags:**
 
 - `--force` - Replace an existing template with the same name
+- `--ref <branch or tag>` - Fetch a git template from this branch or tag instead of the default branch; `sync` fetches the same ref
 
 **Examples:**
 
 ```bash
 lancher add ~/projects/api-base
 lancher add gh:owner/repo my-template
+lancher add gh:owner/repo --ref v2
 lancher add ./starter.zip --force
 ```
 
@@ -71,7 +73,7 @@ lancher ls [flags]
 
 ## `info`
 
-Show the path, source, git commit, dates, metadata and hooks of a template.
+Show the path, source, tracked ref, git commit, dates, metadata and hooks of a template.
 
 ```bash
 lancher info <template>

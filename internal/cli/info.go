@@ -39,6 +39,9 @@ func runInfo(out io.Writer, name string) error {
 	fmt.Fprintf(out, "%s%s%s\n", ui.ColorBold, name, ui.ColorReset)
 	printField(out, "Path", path)
 	printField(out, "Source", sourceLabel(entry))
+	if entry.Track != "" {
+		printField(out, "Tracks", ui.Clean(entry.Track))
+	}
 	if entry.Ref != "" {
 		printField(out, "Ref", shortRef(entry.Ref, 12))
 	}

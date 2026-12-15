@@ -42,6 +42,8 @@ type Source struct {
 	// CLI and Repo are set for gh: and gl: aliases.
 	CLI  string
 	Repo string
+	// Ref is the branch or tag to clone; empty for the default branch.
+	Ref string
 }
 
 // Parse resolves raw into a Source. Local paths and ZIP files must exist.
@@ -194,13 +196,22 @@ func (s Source) clone(dest string, out io.Writer) error {
 		return cmd.Run()
 	}
 
+	gitArgs := []string{"--depth", "1"}
+	if s.Ref != "" {
+		gitArgs = append(gitArgs, "--branch", s.Ref)
+	}
+
 	if s.CLI != "" {
 		if _, err := exec.LookPath(s.CLI); err == nil {
-			if run(s.CLI, "repo", "clone", s.Repo, dest, "--", "--depth", "1") == nil {
+			cliArgs := append([]string{"repo", "clone", s.Repo, dest, "--"}, gitArgs...)
+			if run(s.CLI, cliArgs...) == nil {
 				return nil
 			}
 			os.RemoveAll(dest)
 		}
 	}
-	return run("git", "clone", "--depth", "1", "--", s.Location, dest)
+
+	cloneArgs := append([]string{"clone"}, gitArgs...)
+	cloneArgs = append(cloneArgs, "--", s.Location, dest)
+	return run("git", cloneArgs...)
 }

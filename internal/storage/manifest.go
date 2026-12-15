@@ -24,11 +24,14 @@ const UnknownKind source.Kind = "unknown"
 
 const manifestVersion = 1
 
-// Entry records where a template comes from.
+// Entry records where a template comes from. For a git source, Ref is the
+// commit fetched and Track the branch or tag that add and sync fetch, empty
+// for the default branch.
 type Entry struct {
 	Kind   source.Kind `yaml:"kind" json:"kind"`
 	Source string      `yaml:"source,omitempty" json:"source,omitempty"`
 	Ref    string      `yaml:"ref,omitempty" json:"ref,omitempty"`
+	Track  string      `yaml:"track,omitempty" json:"track,omitempty"`
 	Added  time.Time   `yaml:"added,omitempty" json:"added,omitzero"`
 	Synced time.Time   `yaml:"synced,omitempty" json:"synced,omitzero"`
 }

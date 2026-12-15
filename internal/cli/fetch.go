@@ -37,7 +37,7 @@ func fetchTemplate(msg, name string, src source.Source, verbose bool) (storage.E
 		return storage.Entry{}, err
 	}
 
-	entry := storage.Entry{Kind: src.Kind, Source: src.Display(), Synced: now()}
+	entry := storage.Entry{Kind: src.Kind, Source: src.Display(), Track: src.Ref, Synced: now()}
 	if src.Kind == source.Git {
 		path, err := storage.GetTemplatePath(name)
 		if err != nil {

@@ -86,6 +86,7 @@ func syncSource(name string, entry storage.Entry) (source.Source, string) {
 	if err != nil {
 		return source.Source{}, err.Error()
 	}
+	src.Ref = entry.Track
 	return src, ""
 }
 

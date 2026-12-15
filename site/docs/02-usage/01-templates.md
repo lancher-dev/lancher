@@ -51,6 +51,13 @@ lancher add https://github.com/user/react-template
 lancher add git@github.com:user/vue-template.git
 ```
 
+To fetch a branch or a tag instead of the default branch, pass `--ref`. lancher records it, and `lancher sync` fetches the same ref: the latest commit of a branch, or the same tag.
+
+```bash
+lancher add gh:user/react-template --ref v2
+lancher add https://github.com/user/react-template react-next --ref next
+```
+
 ### From GitHub or GitLab
 
 `gh:` and `gl:` are short forms for GitHub and GitLab repositories. lancher clones them with [GitHub CLI](https://cli.github.com/) or [GitLab CLI](https://gitlab.com/gitlab-org/cli) when installed, so their login is used, and with git over HTTPS otherwise.
@@ -95,7 +102,7 @@ lancher list --json
 lancher info <template>
 ```
 
-`info` shows the path, the source, the git commit, when the template was added and synced, its metadata and its hooks. Read the hooks here before running them with `lancher new`.
+`info` shows the path, the source, the tracked branch or tag, the git commit, when the template was added and synced, its metadata and its hooks. Read the hooks here before running them with `lancher new`.
 
 ```
 api-base

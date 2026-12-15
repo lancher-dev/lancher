@@ -54,6 +54,7 @@ templates:
         kind: git
         source: https://github.com/user/web-template
         ref: 6f9a967c2cd11dee2620939b26f98068f0744181
+        track: v2
         added: 2026-11-16T17:12:14Z
         synced: 2026-11-16T17:12:14Z
 ```
@@ -63,6 +64,7 @@ templates:
 | `kind`   | `git`, `local`, `zip`, or `unknown`                     |
 | `source` | The git URL (or `gh:`/`gl:` alias) or the absolute path |
 | `ref`    | The commit of a git template after the last fetch       |
+| `track`  | The branch or tag given to `add --ref`, fetched by sync |
 | `added`  | When the template was added, in UTC                     |
 | `synced` | When the template was last fetched, in UTC              |
 

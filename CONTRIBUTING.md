@@ -94,7 +94,7 @@ pnpm dev
 
 ### `lancher add <source> [name]`
 
-1. `cli/add.go:runAdd` reads the arguments, or asks for them with `promptSource` when there are none.
+1. `cli/add.go:runAdd` reads the arguments, or asks for them with `promptSource` when there are none. `--ref` sets `Source.Ref`, for git sources only.
 2. `source/source.go:Parse` turns the source into a `Source`:
    - `gh:` and `gl:` become a GitHub or GitLab URL, and also remember the CLI to clone with (`gh`, `glab`);
    - a URL (`https://`, `ssh://`, `git@`, ...) or a path ending in `.git` is a git source;
@@ -104,9 +104,9 @@ pnpm dev
 4. `storage/manifest.go:LoadManifest` reads `templates.yaml` and aligns it with the template directories.
 5. `cli/fetch.go:fetchTemplate` runs the fetch inside `ui.Task`, which shows a spinner, or the git output with `--verbose`:
    1. `storage/storage.go:Replace` creates `templates/.staging/<name>/` and calls the fetch with the path `templates/.staging/<name>/new`;
-   2. `Source.Fetch` writes the template there: `git clone --depth 1` (or `gh repo clone`/`glab repo clone`), `fileutil.UnzipToDir`, or `fileutil.CopyDir`, which leaves out `.git` and the ignored paths. For git and ZIP sources, `fileutil.ApplyIgnorePatterns` then deletes the paths matched by `.lancherignore`. On error, the new directory is deleted and the existing template is untouched;
+   2. `Source.Fetch` writes the template there: `git clone --depth 1`, with `--branch` for a ref (or `gh repo clone`/`glab repo clone`), `fileutil.UnzipToDir`, or `fileutil.CopyDir`, which leaves out `.git` and the ignored paths. For git and ZIP sources, `fileutil.ApplyIgnorePatterns` then deletes the paths matched by `.lancherignore`. On error, the new directory is deleted and the existing template is untouched;
    3. `Replace` moves the existing template to `.staging/<name>/old`, renames `new` to `templates/<name>`, and deletes `.staging`;
-   4. `fetchTemplate` returns the manifest entry: kind, source, sync time and, for git, the commit from `storage.GitRef`.
+   4. `fetchTemplate` returns the manifest entry: kind, source, tracked ref, sync time and, for git, the commit from `storage.GitRef`.
 6. `runAdd` sets `Added`, stores the entry and writes the manifest with `Manifest.Save`, which writes a temporary file and renames it over `templates.yaml`.
 
 On disk, the template is now in `templates/<name>/` and has an entry in `templates.yaml`, next to `templates/`.
@@ -128,7 +128,7 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 
 ### Other Commands
 
-- `sync`: `cli/sync.go:runSync` loads the manifest, then for each template parses its stored source (`syncSource`) and calls `fetchTemplate`, like `add`.
+- `sync`: `cli/sync.go:runSync` loads the manifest, then for each template parses its stored source and tracked ref (`syncSource`) and calls `fetchTemplate`, like `add`.
 - `info`: `cli/info.go:runInfo` prints the manifest entry, the metadata and the hooks.
 - `list`: `cli/list.go` prints the manifest with `printList`, or `printJSON` with `--json`.
 - `remove`: `cli/remove.go:runRemove` deletes the template directories, then `LoadManifest` drops their entries.
