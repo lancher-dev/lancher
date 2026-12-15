@@ -15,7 +15,7 @@ import (
 var agentKit = map[string]string{
 	"CLAUDE.md":                       "kit",
 	".claude/skills/review/SKILL.md":  "skill",
-	".lancher.yaml":                   "description: Agent kit\n",
+	".lancher.yaml":                   "description: Agent kit\nnext_steps: Restart the agent\n",
 	".lancherignore":                  "*.log\n",
 	".claude/skills/review/debug.log": "log",
 }
@@ -69,8 +69,10 @@ func TestApplyAddsFiles(t *testing.T) {
 	assertMissing(t, filepath.Join(dest, ".claude/skills/review/debug.log"))
 	assertMissing(t, filepath.Join(dest, ".lancher.yaml"))
 	assertMissing(t, filepath.Join(dest, ".git"))
-	if !strings.Contains(out, "Template 'kit' applied") {
-		t.Errorf("apply output lacks the result:\n%s", out)
+	for _, want := range []string{"Template 'kit' applied", "Restart the agent"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("apply output lacks %q:\n%s", want, out)
+		}
 	}
 }
 

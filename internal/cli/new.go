@@ -42,7 +42,8 @@ func newNewCmd() *cobra.Command {
 
 Without arguments, lancher asks for the template and the destination, which
 defaults to the template name. All questions come first; then the files are
-copied, git is initialized and the hooks run, in this order.
+copied, git is initialized and the hooks run, in this order. The template's
+next steps are shown at the end.
 
 With --yes it asks nothing: hooks run only with --hooks, git is initialized
 only with --git and lancher files are kept only with --keep-config.
@@ -238,19 +239,22 @@ func (p *plan) initGit() error {
 	return nil
 }
 
-// finish runs the hooks.
+// finish runs the hooks and shows the template's next steps.
 func (p *plan) finish() error {
-	if len(p.hooks) == 0 {
-		return nil
+	if len(p.hooks) > 0 {
+		err := project.RunHooks(p.hooks, p.dest, p.out, os.Stderr, func(i int) {
+			fmt.Fprintf(p.out, "\n%sExecuting hook %d/%d:%s %s\n", ui.ColorCyan, i+1, len(p.hooks), ui.ColorReset, ui.Clean(p.hooks[i]))
+		})
+		if err != nil {
+			return err
+		}
+		fmt.Fprintf(p.out, "%s✓ All hooks executed successfully%s\n", ui.ColorGreen, ui.ColorReset)
 	}
 
-	err := project.RunHooks(p.hooks, p.dest, p.out, os.Stderr, func(i int) {
-		fmt.Fprintf(p.out, "\n%sExecuting hook %d/%d:%s %s\n", ui.ColorCyan, i+1, len(p.hooks), ui.ColorReset, ui.Clean(p.hooks[i]))
-	})
-	if err != nil {
-		return err
+	if p.config != nil && p.config.NextSteps != "" {
+		fmt.Fprintf(p.out, "\n%sNext steps:%s\n", ui.ColorCyan+ui.ColorBold, ui.ColorReset)
+		printIndented(p.out, "  ", p.config.NextSteps)
 	}
-	fmt.Fprintf(p.out, "%s✓ All hooks executed successfully%s\n", ui.ColorGreen, ui.ColorReset)
 	return nil
 }
 

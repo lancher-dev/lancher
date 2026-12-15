@@ -69,6 +69,7 @@ lancher copies every file of the template except:
 2. It copies the files.
 3. It runs `git init`, if requested. If the destination already has a `.git` directory, it is left as it is.
 4. It runs the hooks, if requested, one after another in the project directory. If a hook fails, lancher stops and exits with an error; the project files stay in place.
+5. It shows the template's [next steps](/docs/configuration/lancher-file#next_steps), if any.
 
 ## Add Files to a Project
 

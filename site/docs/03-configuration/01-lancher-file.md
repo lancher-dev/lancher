@@ -1,6 +1,6 @@
 # .lancher.yaml
 
-The `.lancher.yaml` file is an optional YAML configuration that defines template behavior with metadata (name, description, author, version) and post-creation shell commands (hooks).
+The `.lancher.yaml` file is an optional YAML configuration that defines template behavior with metadata (name, description, author, version), post-creation shell commands (hooks) and the next steps to show once a project is created.
 
 ## File Format
 
@@ -14,6 +14,8 @@ version: 1.0.0
 hooks:
     - command1
     - command2
+next_steps: |
+    What to do next
 ```
 
 The file can be named `.lancher.yaml`, `.lancher.yml`, `lancher.yaml`, or `lancher.yml`. If multiple configuration files exist, a warning is displayed and lancher uses the highest-priority one (`.lancher.yaml` > `.lancher.yml` > `lancher.yaml` > `lancher.yml`). Keys that lancher does not know are reported with a warning. Check a template's configuration with `lancher info <template>`.
@@ -82,6 +84,19 @@ hooks:
 
 Commands run one after another with `sh` in the project directory, after a confirmation, and stop at the first failure. See [Hooks](/docs/configuration/hooks).
 
+### next_steps
+
+**Type:** `string`
+**Optional**
+
+Text shown once a project is created with `lancher new` or a template is applied with `lancher apply`, after the hooks. `lancher info` shows it too.
+
+```yaml
+next_steps: |
+    cp .env.example .env
+    make dev
+```
+
 To leave files out of templates and projects, use a [`.lancherignore`](/docs/configuration/lancher-ignore-file) file.
 
 ## Examples
@@ -99,6 +114,9 @@ hooks:
     - npm install
     - npm run build
     - git init
+
+next_steps: |
+    npm run dev
 ```
 
 </details>

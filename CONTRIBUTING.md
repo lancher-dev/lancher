@@ -124,7 +124,7 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 2. `plan.create`:
    1. `project.Copy` copies the template with `fileutil.CopyTree`, leaving out `.git`, the paths matched by `.lancherignore` and, unless kept, the lancher files. Existing files at the destination are overwritten;
    2. `project.InitGit` runs `git init`, unless the destination already has `.git`;
-   3. `plan.finish` runs each hook with `project.RunHooks`: `sh -c` in the destination, with `LANCHER_HOOK=1`, stopping at the first failure.
+   3. `plan.finish` runs each hook with `project.RunHooks` (`sh -c` in the destination, with `LANCHER_HOOK=1`, stopping at the first failure), then prints the template's `next_steps`.
 
 ### `lancher apply [template] [directory]`
 
@@ -133,7 +133,7 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 ### Other Commands
 
 - `sync`: `cli/sync.go:runSync` loads the manifest, then for each template parses its stored source and tracked ref (`syncSource`) and calls `fetchTemplate`, like `add`.
-- `info`: `cli/info.go:runInfo` prints the manifest entry, the metadata and the hooks.
+- `info`: `cli/info.go:runInfo` prints the manifest entry, the metadata, the hooks and the next steps.
 - `list`: `cli/list.go` prints the manifest with `printList`, or `printJSON` with `--json`.
 - `remove`: `cli/remove.go:runRemove` deletes the template directories, then `LoadManifest` drops their entries.
 - `cd`: `cli/cd.go:runCd` starts `$SHELL` in the directory with `LANCHER_CD` set.

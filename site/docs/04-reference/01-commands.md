@@ -16,7 +16,7 @@ Create a project from a template.
 lancher new [template] [destination] [flags]
 ```
 
-Without arguments, lancher asks for the template and the destination, which defaults to the template name. All questions come first; then the files are copied, git is initialized and the hooks run, in this order. See [Creating Projects](/docs/usage/creating-projects).
+Without arguments, lancher asks for the template and the destination, which defaults to the template name. All questions come first; then the files are copied, git is initialized and the hooks run, in this order. The template's next steps are shown at the end. See [Creating Projects](/docs/usage/creating-projects).
 
 **Flags:**
 
@@ -98,7 +98,7 @@ lancher ls [flags]
 
 ## `info`
 
-Show the path, source, tracked ref, git commit, dates, metadata and hooks of a template.
+Show the path, source, tracked ref, git commit, dates, metadata, hooks and next steps of a template.
 
 ```bash
 lancher info <template>

@@ -15,7 +15,7 @@ import (
 func newInfoCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:               "info <template>",
-		Short:             "Show the source, metadata and hooks of a template",
+		Short:             "Show the source, metadata, hooks and next steps of a template",
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: completeTemplates(true),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -56,6 +56,11 @@ func runInfo(out io.Writer, name string) error {
 		for i, hook := range result.Config.Hooks {
 			fmt.Fprintf(out, "      %d. %s\n", i+1, ui.Clean(hook))
 		}
+	}
+
+	if result.Config != nil && result.Config.NextSteps != "" {
+		fmt.Fprintf(out, "    %sNext steps:%s\n", ui.ColorGray, ui.ColorReset)
+		printIndented(out, "      ", result.Config.NextSteps)
 	}
 	printConfigWarnings(out, result)
 	return nil

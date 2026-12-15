@@ -120,3 +120,11 @@ func sourceLabel(entry storage.Entry) string {
 func printField(out io.Writer, label, value string) {
 	fmt.Fprintf(out, "    %s%s:%s %s\n", ui.ColorGray, label, ui.ColorReset, value)
 }
+
+// printIndented prints each line of text, read from a template, after
+// indent.
+func printIndented(out io.Writer, indent, text string) {
+	for _, line := range strings.Split(text, "\n") {
+		fmt.Fprintf(out, "%s%s\n", indent, ui.Clean(line))
+	}
+}

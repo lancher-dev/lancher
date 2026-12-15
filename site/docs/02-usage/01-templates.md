@@ -102,7 +102,7 @@ lancher list --json
 lancher info <template>
 ```
 
-`info` shows the path, the source, the tracked branch or tag, the git commit, when the template was added and synced, its metadata and its hooks. Read the hooks here before running them with `lancher new`.
+`info` shows the path, the source, the tracked branch or tag, the git commit, when the template was added and synced, its metadata, its hooks and its next steps. Read the hooks here before running them with `lancher new`.
 
 ```
 api-base

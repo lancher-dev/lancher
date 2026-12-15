@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"go.yaml.in/yaml/v3"
 )
@@ -17,13 +18,15 @@ var ConfigFileNames = []string{
 	"lancher.yml",
 }
 
-// Config represents the lancher configuration file
+// Config represents the lancher configuration file. NextSteps, shown once a
+// project is created, is loaded without surrounding blank lines.
 type Config struct {
 	Name        string   `yaml:"name"`
 	Description string   `yaml:"description"`
 	Author      string   `yaml:"author"`
 	Version     string   `yaml:"version"`
 	Hooks       []string `yaml:"hooks"`
+	NextSteps   string   `yaml:"next_steps"`
 }
 
 // LoadResult contains the loaded config and metadata about the loading process
@@ -72,6 +75,7 @@ func LoadConfigWithDetails(templatePath string) *LoadResult {
 			result.Err = fmt.Errorf("invalid YAML in %s: %w", fileName, err)
 			continue
 		}
+		cfg.NextSteps = strings.TrimSpace(cfg.NextSteps)
 		result.Config = &cfg
 		result.Unknown = unknownKeys(data)
 	}
@@ -79,7 +83,7 @@ func LoadConfigWithDetails(templatePath string) *LoadResult {
 	return result
 }
 
-var knownKeys = []string{"name", "description", "author", "version", "hooks"}
+var knownKeys = []string{"name", "description", "author", "version", "hooks", "next_steps"}
 
 func unknownKeys(data []byte) []string {
 	var raw map[string]any
