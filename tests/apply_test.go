@@ -111,6 +111,32 @@ func TestApplyOverwriteNeedsForce(t *testing.T) {
 	}
 }
 
+func TestApplyJSON(t *testing.T) {
+	isolateDataDir(t)
+	addTemplate(t, "kit", agentKit)
+	dest := t.TempDir()
+	writeFile(t, filepath.Join(dest, "CLAUDE.md"), "mine")
+
+	stdout, stderr, err := runCLISplit(t, "apply", "kit", dest, "--json", "--force")
+	if err != nil {
+		t.Fatalf("apply --json failed: %v\n%s", err, stderr)
+	}
+	var got struct {
+		Template    string
+		Path        string
+		Overwritten []string
+		NextSteps   string `json:"next_steps"`
+	}
+	decodeJSON(t, stdout, &got)
+
+	if got.Template != "kit" || got.Path != dest || got.NextSteps != "Restart the agent" {
+		t.Errorf("apply --json = %+v", got)
+	}
+	if !slices.Equal(got.Overwritten, []string{"CLAUDE.md"}) {
+		t.Errorf("overwritten = %v, want CLAUDE.md", got.Overwritten)
+	}
+}
+
 func TestApplyRejectsInvalidDirectories(t *testing.T) {
 	isolateDataDir(t)
 	addTemplate(t, "kit", agentKit)

@@ -45,6 +45,27 @@ for service in auth users products; do
 done
 ```
 
+### JSON Output
+
+`--json` works as `--yes` and prints the result as JSON on stdout, for scripts and coding agents. The other messages and the output of the hooks go to stderr.
+
+```bash
+lancher new api ./my-api --json --git
+```
+
+```json
+{
+    "template": "api",
+    "path": "/home/me/my-api",
+    "hooks": [],
+    "kept_config": false,
+    "next_steps": "make dev",
+    "git": true
+}
+```
+
+`hooks` lists the hooks that ran. `next_steps` is the template's [`next_steps`](/docs/configuration/lancher-file#next_steps), left out when the template has none.
+
 ## Destination
 
 The destination may not exist yet or be an empty directory; its parent directory must exist. A destination that contains files is an error:
@@ -88,7 +109,7 @@ Files to overwrite:
 Overwrite them? (y/N):
 ```
 
-With `--yes`, overwriting is an error unless `--force` is given.
+With `--yes`, overwriting is an error unless `--force` is given. `--json` works as with `new` and adds `overwritten`, the files that were overwritten.
 
 ## Flags
 
@@ -100,3 +121,4 @@ With `--yes`, overwriting is an error unless `--force` is given.
 - `--no-hooks` - Do not run the template hooks
 - `--keep-config` - Keep lancher config and ignore files in the project
 - `--no-keep-config` - Do not copy lancher config and ignore files to the project
+- `--json` - Print the result as JSON and ask nothing, as with `--yes`

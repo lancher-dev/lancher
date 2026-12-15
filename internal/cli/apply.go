@@ -24,7 +24,10 @@ default: an agent kit, a CI workflow, a license.
 Without arguments, lancher asks for the template. Before writing, it lists
 the files that would be overwritten and asks to go on; with --yes it stops
 instead, unless --force is given. Then the files are copied and the hooks run
-in the directory. No git repository is initialized.`,
+in the directory. No git repository is initialized.
+
+With --json it asks nothing, as with --yes, and prints the result as JSON on
+stdout; the other messages and the output of the hooks go to stderr.`,
 		Example: `  lancher apply agent-kit
   lancher apply ci ./my-api --yes
   lancher apply license . --yes --force`,
@@ -39,12 +42,33 @@ in the directory. No git repository is initialized.`,
 	return cmd
 }
 
+type applyResult struct {
+	templateResult
+	Overwritten []string `json:"overwritten"`
+}
+
 func runApply(cmd *cobra.Command, args []string, opts *templateOptions) error {
-	p := &plan{out: cmd.OutOrStdout()}
+	if opts.asJSON {
+		opts.yes = true
+	}
+	p := newPlan(cmd, opts.asJSON)
+
 	if err := p.askApply(args, opts); err != nil {
 		return err
 	}
-	return p.applyTemplate()
+	if err := p.applyTemplate(); err != nil {
+		return err
+	}
+
+	if !opts.asJSON {
+		return nil
+	}
+	overwritten := p.overwrite
+	if overwritten == nil {
+		overwritten = []string{}
+	}
+	result := applyResult{templateResult: p.result(), Overwritten: overwritten}
+	return writeJSON(cmd.OutOrStdout(), result)
 }
 
 // askApply resolves the plan of apply from arguments, flags and prompts,

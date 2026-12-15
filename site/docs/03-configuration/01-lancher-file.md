@@ -74,7 +74,7 @@ version: 2.1.0
 **Type:** `array of strings`
 **Optional**
 
-Short words that say what the template is for. `list` and `info` show them, and `list --json` includes them, so that people and coding agents can pick a template.
+Short words that say what the template is for. `list` and `info` show them, and their JSON output includes them, so that people and coding agents can pick a template.
 
 ```yaml
 tags: [go, api, docker]
@@ -101,7 +101,7 @@ Commands run one after another with `sh` in the project directory, after a confi
 **Type:** `string`
 **Optional**
 
-Text shown once a project is created with `lancher new` or a template is applied with `lancher apply`, after the hooks. `lancher info` shows it too.
+Text shown once a project is created with `lancher new` or a template is applied with `lancher apply`, after the hooks. It is also part of their `--json` output and of `lancher info`.
 
 ```yaml
 next_steps: |

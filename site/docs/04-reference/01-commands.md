@@ -16,6 +16,10 @@ Every command has a `--help` with its usage, flags and examples. Coming from v0.
 | `1`   | Error, printed on stderr |
 | `130` | A question was cancelled |
 
+## JSON Output
+
+`list`, `info`, `new` and `apply` take `--json`, for scripts and coding agents: they print JSON on stdout and nothing else. With `new` and `apply`, `--json` also asks nothing, as `--yes` does, and the other messages and the output of the hooks go to stderr.
+
 ## `new`
 
 Create a project from a template.
@@ -33,6 +37,7 @@ Without arguments, lancher asks for the template and the destination, which defa
 - `--git`, `--no-git` - Initialize a git repository, or not
 - `--hooks`, `--no-hooks` - Run the template hooks, or not
 - `--keep-config`, `--no-keep-config` - Copy lancher config and ignore files to the project, or not
+- `--json` - Print the result as JSON and ask nothing, as with `--yes`
 
 **Examples:**
 
@@ -40,6 +45,20 @@ Without arguments, lancher asks for the template and the destination, which defa
 lancher new
 lancher new api ./my-api
 lancher new api ./my-api --yes --git --hooks
+lancher new api ./my-api --json --git
+```
+
+With `--json`:
+
+```json
+{
+    "template": "api",
+    "path": "/home/me/my-api",
+    "hooks": [],
+    "kept_config": false,
+    "next_steps": "make dev",
+    "git": true
+}
 ```
 
 ## `apply`
@@ -58,6 +77,7 @@ Before writing, lancher lists the files that would be overwritten and asks to go
 - `--force` - Overwrite existing files without asking
 - `--hooks`, `--no-hooks` - Run the template hooks, or not
 - `--keep-config`, `--no-keep-config` - Copy lancher config and ignore files to the directory, or not
+- `--json` - Print the result as JSON and ask nothing, as with `--yes`; it adds `overwritten`, the files that were overwritten
 
 **Examples:**
 
@@ -109,8 +129,12 @@ lancher ls [flags]
 Show the path, source, tracked ref, git commit, dates, metadata, hooks and next steps of a template.
 
 ```bash
-lancher info <template>
+lancher info <template> [flags]
 ```
+
+**Flags:**
+
+- `--json` - Print the template as JSON, with its hooks, next steps, lancher files and config warnings
 
 ## `sync`
 

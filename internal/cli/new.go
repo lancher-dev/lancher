@@ -24,6 +24,7 @@ type templateOptions struct {
 	noHooks    bool
 	keepConfig bool
 	noKeep     bool
+	asJSON     bool
 }
 
 type newOptions struct {
@@ -48,12 +49,16 @@ next steps are shown at the end.
 With --yes it asks nothing: hooks run only with --hooks, git is initialized
 only with --git and lancher files are kept only with --keep-config.
 
+With --json it asks nothing, as with --yes, and prints the result as JSON on
+stdout; the other messages and the output of the hooks go to stderr.
+
 A destination that is not empty is an error unless --force is given: the
 template is then written into it, overwriting files with the same path and
 leaving the others alone.`,
 		Example: `  lancher new
   lancher new api ./my-api
-  lancher new api ./my-api --yes --git --hooks`,
+  lancher new api ./my-api --yes --git --hooks
+  lancher new api ./my-api --json --git`,
 		Args:              cobra.MaximumNArgs(2),
 		ValidArgsFunction: completeTemplates(true),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -78,6 +83,7 @@ func addTemplateFlags(cmd *cobra.Command, opts *templateOptions, forceUsage stri
 	f.BoolVar(&opts.noHooks, "no-hooks", false, "do not run the template hooks")
 	f.BoolVar(&opts.keepConfig, "keep-config", false, "keep lancher config and ignore files in the project")
 	f.BoolVar(&opts.noKeep, "no-keep-config", false, "do not copy lancher config and ignore files to the project")
+	f.BoolVar(&opts.asJSON, "json", false, "print the result as JSON and ask nothing, as with --yes")
 	cmd.MarkFlagsMutuallyExclusive("hooks", "no-hooks")
 	cmd.MarkFlagsMutuallyExclusive("keep-config", "no-keep-config")
 }
@@ -93,15 +99,52 @@ type plan struct {
 	keepMeta     bool
 	// overwrite lists the files of dest that apply overwrites.
 	overwrite []string
-	out       io.Writer
+
+	// out receives the messages meant for people: with --json it is stderr,
+	// so that stdout holds only the JSON.
+	out    io.Writer
+	asJSON bool
+}
+
+func newPlan(cmd *cobra.Command, asJSON bool) *plan {
+	if asJSON {
+		return &plan{out: cmd.ErrOrStderr(), asJSON: true}
+	}
+	return &plan{out: cmd.OutOrStdout()}
+}
+
+// templateResult is what new and apply print with --json.
+type templateResult struct {
+	Template   string   `json:"template"`
+	Path       string   `json:"path"`
+	Hooks      []string `json:"hooks"`
+	KeptConfig bool     `json:"kept_config"`
+	NextSteps  string   `json:"next_steps,omitempty"`
+}
+
+type newResult struct {
+	templateResult
+	Git bool `json:"git"`
 }
 
 func runNew(cmd *cobra.Command, args []string, opts *newOptions) error {
-	p := &plan{out: cmd.OutOrStdout()}
+	if opts.asJSON {
+		opts.yes = true
+	}
+	p := newPlan(cmd, opts.asJSON)
+
 	if err := p.askNew(args, opts); err != nil {
 		return err
 	}
-	return p.create()
+	if err := p.create(); err != nil {
+		return err
+	}
+
+	if !opts.asJSON {
+		return nil
+	}
+	result := newResult{templateResult: p.result(), Git: p.git}
+	return writeJSON(cmd.OutOrStdout(), result)
 }
 
 // askNew resolves the plan of new from arguments, flags and prompts, without
@@ -218,11 +261,16 @@ func (p *plan) create() error {
 	return p.finish()
 }
 
-// copyTemplate copies the template into the destination behind a spinner.
+// copyTemplate copies the template into the destination, behind a spinner
+// unless the result is printed as JSON.
 func (p *plan) copyTemplate(msg string) error {
-	return ui.Task(msg, false, func() error {
+	copyFiles := func() error {
 		return project.Copy(p.templatePath, p.dest, p.keepMeta)
-	})
+	}
+	if p.asJSON {
+		return copyFiles()
+	}
+	return ui.Task(msg, false, copyFiles)
 }
 
 func (p *plan) initGit() error {
@@ -251,11 +299,33 @@ func (p *plan) finish() error {
 		fmt.Fprintf(p.out, "%s✓ All hooks executed successfully%s\n", ui.ColorGreen, ui.ColorReset)
 	}
 
-	if p.config != nil && p.config.NextSteps != "" {
+	steps := p.nextSteps()
+	if steps != "" {
 		fmt.Fprintf(p.out, "\n%sNext steps:%s\n", ui.ColorCyan+ui.ColorBold, ui.ColorReset)
-		printIndented(p.out, "  ", p.config.NextSteps)
+		printIndented(p.out, "  ", steps)
 	}
 	return nil
+}
+
+func (p *plan) nextSteps() string {
+	if p.config == nil {
+		return ""
+	}
+	return p.config.NextSteps
+}
+
+func (p *plan) result() templateResult {
+	hooks := p.hooks
+	if hooks == nil {
+		hooks = []string{}
+	}
+	return templateResult{
+		Template:   p.template,
+		Path:       p.dest,
+		Hooks:      hooks,
+		KeptConfig: p.keepMeta,
+		NextSteps:  p.nextSteps(),
+	}
 }
 
 // resolveTemplate sets the template named by the first argument, or asks for

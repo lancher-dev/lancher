@@ -78,17 +78,17 @@ pnpm dev
 
 ### Packages
 
-| Package             | Role                                                                            |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `cmd/lancher`       | `main`: calls `cli.Execute` and exits with its code                             |
-| `internal/cli`      | One file per command (cobra), plus `fetch.go` shared by `add` and `sync`        |
-| `internal/source`   | Recognizes a source (git, ZIP, local directory), names it and fetches it        |
-| `internal/storage`  | Data directory, template paths and names, atomic replace, `templates.yaml`      |
-| `internal/project`  | Copies a template into a project, runs `git init` and the hooks                 |
-| `internal/config`   | Reads `.lancher.yaml`                                                           |
-| `internal/fileutil` | Copies directories, extracts ZIP files, applies `.lancherignore`                |
-| `internal/ui`       | Colors, prompts, selection menus and the spinner                                |
-| `internal/version`  | The version string, set at build time                                           |
+| Package             | Role                                                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `cmd/lancher`       | `main`: calls `cli.Execute` and exits with its code                                                  |
+| `internal/cli`      | One file per command (cobra), plus `fetch.go` shared by `add` and `sync`, and `json.go` for `--json` |
+| `internal/source`   | Recognizes a source (git, ZIP, local directory), names it and fetches it                             |
+| `internal/storage`  | Data directory, template paths and names, atomic replace, `templates.yaml`                           |
+| `internal/project`  | Copies a template into a project, runs `git init` and the hooks                                      |
+| `internal/config`   | Reads `.lancher.yaml`                                                                                |
+| `internal/fileutil` | Copies directories, extracts ZIP files, applies `.lancherignore`                                     |
+| `internal/ui`       | Colors, prompts, selection menus and the spinner                                                     |
+| `internal/version`  | The version string, set at build time                                                                |
 
 `cli/root.go:NewRootCmd` registers the commands. `cli/root.go:Execute` prints the error of a failed command and turns it into the exit code: 1, or 130 when a prompt is cancelled.
 
@@ -113,7 +113,7 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 
 ### `lancher new [template] [destination]`
 
-`cli/new.go:runNew` works in two phases: `plan.askNew` collects every answer without touching the disk, then `plan.create` does the work.
+`cli/new.go:runNew` works in two phases: `plan.askNew` collects every answer without touching the disk, then `plan.create` does the work. Messages go to `plan.out`: stdout, or stderr with `--json`, which also implies `--yes`.
 
 1. `plan.askNew`:
    1. `resolveTemplate` takes the template from the arguments, or with `ui.Select`, and checks that it exists;
@@ -125,6 +125,7 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
    1. `project.Copy` copies the template with `fileutil.CopyTree`, leaving out `.git`, the paths matched by `.lancherignore` and, unless kept, the lancher files. Existing files at the destination are overwritten;
    2. `project.InitGit` runs `git init`, unless the destination already has `.git`;
    3. `plan.finish` runs each hook with `project.RunHooks` (`sh -c` in the destination, with `LANCHER_HOOK=1`, stopping at the first failure), then prints the template's `next_steps`.
+3. With `--json`, `runNew` prints `plan.result` with `writeJSON`.
 
 ### `lancher apply [template] [directory]`
 
@@ -133,8 +134,8 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 ### Other Commands
 
 - `sync`: `cli/sync.go:runSync` loads the manifest, then for each template parses its stored source and tracked ref (`syncSource`) and calls `fetchTemplate`, like `add`.
-- `info`: `cli/info.go:runInfo` prints the manifest entry, the metadata, the hooks and the next steps.
-- `list`: `cli/list.go` prints the manifest with `printList`, or `printJSON` with `--json`.
+- `info`: `cli/info.go:runInfo` prints the manifest entry, the metadata, the hooks and the next steps, or `templateDetails` with `--json`.
+- `list`: `cli/list.go` prints the manifest with `printList`, or `printListJSON` with `--json`.
 - `remove`: `cli/remove.go:runRemove` deletes the template directories, then `LoadManifest` drops their entries.
 - `cd`: `cli/cd.go:runCd` starts `$SHELL` in the directory with `LANCHER_CD` set.
 - Completion of template names: `cli/complete.go:completeTemplates`.

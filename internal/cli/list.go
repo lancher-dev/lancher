@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"encoding/json"
 	"fmt"
 	"io"
 	"maps"
@@ -15,12 +14,23 @@ import (
 	"github.com/lancher-dev/lancher/internal/ui"
 )
 
+// templateInfo is a template in the JSON output of list and info.
 type templateInfo struct {
 	Name        string   `json:"name"`
 	Path        string   `json:"path"`
 	Description string   `json:"description,omitempty"`
 	Tags        []string `json:"tags,omitempty"`
 	storage.Entry
+}
+
+// newTemplateInfo describes a template; cfg may be nil.
+func newTemplateInfo(name, path string, entry storage.Entry, cfg *config.Config) templateInfo {
+	info := templateInfo{Name: name, Path: path, Entry: entry}
+	if cfg != nil {
+		info.Description = cfg.Description
+		info.Tags = cfg.Tags
+	}
+	return info
 }
 
 func newListCmd() *cobra.Command {
@@ -37,7 +47,7 @@ func newListCmd() *cobra.Command {
 				return err
 			}
 			if asJSON {
-				return printJSON(cmd.OutOrStdout(), m)
+				return printListJSON(cmd.OutOrStdout(), m)
 			}
 			printList(cmd.OutOrStdout(), m)
 			return nil
@@ -47,7 +57,7 @@ func newListCmd() *cobra.Command {
 	return cmd
 }
 
-func printJSON(out io.Writer, m *storage.Manifest) error {
+func printListJSON(out io.Writer, m *storage.Manifest) error {
 	names := slices.Sorted(maps.Keys(m.Templates))
 	infos := make([]templateInfo, 0, len(names))
 	for _, name := range names {
@@ -55,18 +65,12 @@ func printJSON(out io.Writer, m *storage.Manifest) error {
 		if err != nil {
 			return err
 		}
-		info := templateInfo{Name: name, Path: path, Entry: m.Templates[name]}
-		// A config that cannot be read leaves out the description and tags;
-		// list without --json shows the error.
-		if cfg, _ := config.LoadConfig(path); cfg != nil {
-			info.Description = cfg.Description
-			info.Tags = cfg.Tags
-		}
-		infos = append(infos, info)
+		// A config that cannot be read leaves out the description and
+		// tags; list and info show the error.
+		cfg, _ := config.LoadConfig(path)
+		infos = append(infos, newTemplateInfo(name, path, m.Templates[name], cfg))
 	}
-	enc := json.NewEncoder(out)
-	enc.SetIndent("", "  ")
-	return enc.Encode(infos)
+	return writeJSON(out, infos)
 }
 
 func printList(out io.Writer, m *storage.Manifest) {
@@ -93,19 +97,27 @@ func printList(out io.Writer, m *storage.Manifest) {
 	}
 }
 
+// configWarnings returns the problems found while loading a template
+// config.
+func configWarnings(result *config.LoadResult) []string {
+	warnings := []string{}
+	if result.Err != nil {
+		warnings = append(warnings, result.Err.Error())
+	}
+	if len(result.Unknown) > 0 {
+		warnings = append(warnings, fmt.Sprintf("unknown keys in %s: %s", result.UsedFile, strings.Join(result.Unknown, ", ")))
+	}
+	if len(result.FoundFiles) > 1 {
+		warnings = append(warnings, fmt.Sprintf("Multiple config files found (%v). Using %s", result.FoundFiles, result.UsedFile))
+	}
+	return warnings
+}
+
 // printConfigWarnings prints the problems found while loading a template
 // config.
 func printConfigWarnings(out io.Writer, result *config.LoadResult) {
-	if result.Err != nil {
-		fmt.Fprintf(out, "    %s⚠ Warning: %v%s\n", ui.ColorYellow, result.Err, ui.ColorReset)
-	}
-	if len(result.Unknown) > 0 {
-		fmt.Fprintf(out, "    %s⚠ Warning: unknown keys in %s: %s%s\n",
-			ui.ColorYellow, result.UsedFile, ui.Clean(strings.Join(result.Unknown, ", ")), ui.ColorReset)
-	}
-	if len(result.FoundFiles) > 1 {
-		fmt.Fprintf(out, "    %s⚠ Warning: Multiple config files found (%v). Using %s%s\n",
-			ui.ColorYellow, result.FoundFiles, result.UsedFile, ui.ColorReset)
+	for _, warning := range configWarnings(result) {
+		fmt.Fprintf(out, "    %s⚠ Warning: %s%s\n", ui.ColorYellow, ui.Clean(warning), ui.ColorReset)
 	}
 }
 
