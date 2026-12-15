@@ -15,4 +15,4 @@ lancher new
 lancher list
 ```
 
-Start with the [installation](/docs/getting-started/installation), then read how to [manage templates](/docs/usage/templates) and [create projects](/docs/usage/creating-projects).
+Start with the [installation](/docs/getting-started/installation), then read how to [manage templates](/docs/usage/templates) and [create projects](/docs/usage/creating-projects). To let a coding agent use your templates, install the [lancher skill](/docs/usage/coding-agents).

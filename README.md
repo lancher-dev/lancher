@@ -89,6 +89,16 @@ lancher --help
 
 For more information and examples, visit [lancher.dev](https://lancher.dev).
 
+## Coding Agents
+
+lancher ships a skill that lets coding agents create projects from your templates. In Claude Code:
+
+```
+/plugin install lancher --marketplace lancher-dev/lancher
+```
+
+See [Coding Agents](https://lancher.dev/docs/usage/coding-agents) for other agents and what the skill does.
+
 ## Contributing
 
 Contributions are welcome! Whether you want to report bugs, request features, improve documentation, or contribute code, we appreciate your help.
