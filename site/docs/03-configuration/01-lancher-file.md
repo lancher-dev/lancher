@@ -19,7 +19,7 @@ next_steps: |
     What to do next
 ```
 
-The file can be named `.lancher.yaml`, `.lancher.yml`, `lancher.yaml`, or `lancher.yml`. If multiple configuration files exist, a warning is displayed and lancher uses the highest-priority one (`.lancher.yaml` > `.lancher.yml` > `lancher.yaml` > `lancher.yml`). Keys that lancher does not know are reported with a warning. Check a template's configuration with `lancher info <template>`.
+The file can be named `.lancher.yaml`, `.lancher.yml`, `lancher.yaml`, or `lancher.yml`. If multiple configuration files exist, a warning is displayed and lancher uses the highest-priority one (`.lancher.yaml` > `.lancher.yml` > `lancher.yaml` > `lancher.yml`). Keys that lancher does not know are reported with a warning. Check a template's configuration with `lancher info <template>`, or a template directory before adding or publishing it with [`lancher validate`](/docs/reference/commands#validate), which treats unknown keys as errors.
 
 ## Fields
 

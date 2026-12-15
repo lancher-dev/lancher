@@ -10,15 +10,15 @@ Every command has a `--help` with its usage, flags and examples. Coming from v0.
 
 ## Exit Codes
 
-| Code  | Meaning                  |
-| ----- | ------------------------ |
-| `0`   | Success                  |
-| `1`   | Error, printed on stderr |
-| `130` | A question was cancelled |
+| Code  | Meaning                                                     |
+| ----- | ----------------------------------------------------------- |
+| `0`   | Success                                                     |
+| `1`   | Error, printed on stderr; for `validate`, errors were found |
+| `130` | A question was cancelled                                    |
 
 ## JSON Output
 
-`list`, `info`, `new` and `apply` take `--json`, for scripts and coding agents: they print JSON on stdout and nothing else. With `new` and `apply`, `--json` also asks nothing, as `--yes` does, and the other messages and the output of the hooks go to stderr.
+`list`, `info`, `new`, `apply` and `validate` take `--json`, for scripts and coding agents: they print JSON on stdout and nothing else. With `new` and `apply`, `--json` also asks nothing, as `--yes` does, and the other messages and the output of the hooks go to stderr.
 
 ## `new`
 
@@ -135,6 +135,23 @@ lancher info <template> [flags]
 **Flags:**
 
 - `--json` - Print the template as JSON, with its hooks, next steps, lancher files and config warnings
+
+## `validate`
+
+Check a template directory, the current one by default, before adding or publishing it, and list the hooks that `new` would run.
+
+```bash
+lancher validate [path] [flags]
+```
+
+- Errors: a config file that cannot be read or parsed, and keys that lancher does not know.
+- Warnings: several config files, a directory name that is not a valid template name, and `.lancherignore` patterns that match nothing.
+
+lancher exits with 1 when it finds errors, so `validate` can run in CI.
+
+**Flags:**
+
+- `--json` - Print the report as JSON: `path`, `valid`, `errors`, `warnings` and `hooks`
 
 ## `sync`
 

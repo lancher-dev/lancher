@@ -105,6 +105,48 @@ func IgnoreMatcher(dir string) func(rel string) bool {
 	}
 }
 
+// UnusedIgnorePatterns returns the patterns of dir's .lancherignore that
+// match no path in dir. The root .git directory is matched but not walked.
+func UnusedIgnorePatterns(dir string) ([]string, error) {
+	patterns := LoadIgnoreFile(dir)
+	used := make([]bool, len(patterns))
+
+	err := filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		relPath, err := filepath.Rel(dir, path)
+		if err != nil {
+			return err
+		}
+		if relPath == "." {
+			return nil
+		}
+
+		for i, pattern := range patterns {
+			if !used[i] && ShouldIgnorePath(relPath, []string{pattern}) {
+				used[i] = true
+			}
+		}
+
+		if relPath == ".git" {
+			return filepath.SkipDir
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	unused := []string{}
+	for i, pattern := range patterns {
+		if !used[i] {
+			unused = append(unused, pattern)
+		}
+	}
+	return unused, nil
+}
+
 // ApplyIgnorePatterns removes the paths in dir that its .lancherignore
 // matches. The root .git directory is always kept.
 func ApplyIgnorePatterns(dir string) error {

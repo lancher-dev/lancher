@@ -22,6 +22,12 @@ If a template with the same name exists, `add` stops. Use `--force` to replace i
 lancher add --force ~/projects/api-base
 ```
 
+Before adding or publishing a template, check its directory with `lancher validate`: it reports errors in `.lancher.yaml`, unknown keys, a directory name that is not a valid template name and `.lancherignore` patterns that match nothing, and lists the hooks. It exits with 1 on errors, so it can run in CI.
+
+```bash
+lancher validate ~/projects/api-base
+```
+
 ### From a Local Directory
 
 lancher copies the directory, without its `.git` directory and without the paths listed in its [`.lancherignore`](/docs/configuration/lancher-ignore-file).

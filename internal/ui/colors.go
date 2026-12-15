@@ -12,6 +12,7 @@ import (
 // ANSI color codes, empty when stdout is not a terminal or NO_COLOR is set.
 var (
 	ColorReset  = "\033[0m"
+	ColorRed    = "\033[31m"
 	ColorGreen  = "\033[32m"
 	ColorYellow = "\033[33m"
 	ColorCyan   = "\033[36m"
@@ -26,7 +27,7 @@ var noColor = os.Getenv("NO_COLOR") != ""
 
 func init() {
 	if !IsTTY || noColor {
-		ColorReset, ColorGreen, ColorYellow = "", "", ""
+		ColorReset, ColorRed, ColorGreen, ColorYellow = "", "", "", ""
 		ColorCyan, ColorGray, ColorBold = "", "", ""
 	}
 }

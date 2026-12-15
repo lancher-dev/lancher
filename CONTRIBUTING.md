@@ -86,7 +86,7 @@ pnpm dev
 | `internal/storage`  | Data directory, template paths and names, atomic replace, `templates.yaml`                           |
 | `internal/project`  | Copies a template into a project, runs `git init` and the hooks                                      |
 | `internal/config`   | Reads `.lancher.yaml`                                                                                |
-| `internal/fileutil` | Copies directories, extracts ZIP files, applies `.lancherignore`                                     |
+| `internal/fileutil` | Copies directories, extracts ZIP files, applies and checks `.lancherignore`                          |
 | `internal/ui`       | Colors, prompts, selection menus and the spinner                                                     |
 | `internal/version`  | The version string, set at build time                                                                |
 
@@ -136,6 +136,7 @@ On disk, the template is now in `templates/<name>/` and has an entry in `templat
 - `sync`: `cli/sync.go:runSync` loads the manifest, then for each template parses its stored source and tracked ref (`syncSource`) and calls `fetchTemplate`, like `add`.
 - `info`: `cli/info.go:runInfo` prints the manifest entry, the metadata, the hooks and the next steps, or `templateDetails` with `--json`.
 - `list`: `cli/list.go` prints the manifest with `printList`, or `printListJSON` with `--json`.
+- `validate`: `cli/validate.go:validateTemplate` checks a template directory: config errors and unknown keys are errors; several config files, an invalid directory name and the patterns from `fileutil.UnusedIgnorePatterns` are warnings. Errors make it exit with 1.
 - `remove`: `cli/remove.go:runRemove` deletes the template directories, then `LoadManifest` drops their entries.
 - `cd`: `cli/cd.go:runCd` starts `$SHELL` in the directory with `LANCHER_CD` set.
 - Completion of template names: `cli/complete.go:completeTemplates`.

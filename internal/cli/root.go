@@ -37,6 +37,7 @@ func NewRootCmd() *cobra.Command {
 		newRemoveCmd(),
 		newSyncCmd(opts),
 		newInfoCmd(),
+		newValidateCmd(),
 		newCdCmd(),
 	)
 	return root
